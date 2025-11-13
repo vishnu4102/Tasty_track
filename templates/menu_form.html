@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg border-0 rounded-4">
+            
+            <!-- Header -->
+            <div class="card-header bg-dark text-white text-center rounded-top-4">
+                <h3 class="mb-0">{% if item %}✏️ Edit{% else %}➕ Add{% endif %} Menu Item</h3>
+            </div>
+            
+            <!-- Body -->
+            <div class="card-body p-4">
+                <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    
+                    <!-- Name -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Name</label>
+                        <input type="text" name="name" value="{{ item.name|default:'' }}" class="form-control" placeholder="Enter food name" required>
+                        <div class="invalid-feedback">Name is required.</div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Description</label>
+                        <textarea name="description" class="form-control" rows="3" placeholder="Write a short description...">{{ item.description|default:'' }}</textarea>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Price (₹)</label>
+                        <input type="number" step="0.01" name="price" value="{{ item.price|default:'' }}" class="form-control" placeholder="Enter price" required>
+                        <div class="invalid-feedback">Price is required.</div>
+                    </div>
+
+                    <!-- Current Image -->
+                    {% if item and item.image %}
+                        <div class="mb-3 text-center">
+                            <p class="fw-semibold">Current Image:</p>
+                            <img src="{{ item.image.url }}" alt="Food Image" class="img-fluid rounded" style="max-width:200px;">
+                        </div>
+                    {% endif %}
+
+                    <!-- Upload New Image -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Upload Image</label>
+                        <input type="file" name="image" class="form-control">
+                    </div>
+
+                    <!-- Availability -->
+                    <div class="form-check mb-4">
+                        <input type="checkbox" name="available" class="form-check-input" id="availableCheck" {% if item and item.available %}checked{% endif %}>
+                        <label class="form-check-label" for="availableCheck">Available</label>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            💾 Save Menu Item
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Validation JS -->
+<script>
+    (function () {
+      'use strict'
+      var forms = document.querySelectorAll('.needs-validation')
+      Array.prototype.slice.call(forms).forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+          if (!form.checkValidity()) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })()
+</script>
+
+{% endblock %}

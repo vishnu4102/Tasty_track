@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">🚚 Delivery Dashboard</h2>
+    <div class="d-flex align-items-center gap-3">
+        <span class="badge bg-primary fs-6">Welcome, {{ username }}</span>
+        <a href="{% url 'logout' %}" class="btn btn-sm btn-danger">Logout</a>
+    </div>
+</div>
+
+
+    {% if orders %}
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Train Details</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td><span class="fw-semibold">#{{ order.id }}</span></td>
+                        <td>
+                            <div class="fw-bold">{{ order.user.name }}</div>
+                            <small class="text-muted">{{ order.user.phone }}</small>
+                        </td>
+                        <td>
+                            <small>
+                                <strong>PNR:</strong> {{ order.pnr_number }} <br>
+                                <strong>Train:</strong> {{ order.train_number }} <br>
+                                <strong>Coach:</strong> {{ order.coach_number }} <br>
+                                <strong>Seat:</strong> {{ order.seat_number }}
+                            </small>
+                        </td>
+                        <td>
+                            {% if order.status == "preparing" %}
+                                <span class="badge bg-warning text-dark">Preparing</span>
+                            {% elif order.status == "ready" %}
+                                <span class="badge bg-info text-dark">Ready for Pickup</span>
+                            {% elif order.status == "delivered" %}
+                                <span class="badge bg-success">Delivered</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Pending</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if order.status != "delivered" %}
+                            <form method="post" action="{% url 'update_delivery_status' order.id %}" class="d-flex gap-2">
+                                {% csrf_token %}
+                                <select name="status" class="form-select form-select-sm w-auto">
+                                    <option value="preparing" {% if order.status == "preparing" %}selected{% endif %}>Preparing</option>
+                                    <option value="ready" {% if order.status == "ready" %}selected{% endif %}>Ready for Pickup</option>
+                                    <option value="delivered">Delivered</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                            </form>
+                            {% else %}
+                                <span class="text-success fw-bold">✅ Delivered</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center shadow-sm mt-5">
+        No orders assigned to you.
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

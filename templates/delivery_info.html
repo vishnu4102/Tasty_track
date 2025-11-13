@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+
+            <!-- Card Wrapper -->
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-dark text-white text-center rounded-top-4">
+                    <h3 class="mb-0">🚆 Delivery Information</h3>
+                    <small class="text-light">For <strong>{{ restaurant.restaurant_name }}</strong></small>
+                </div>
+                <div class="card-body p-4">
+
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <!-- PNR Number -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">PNR Number</label>
+                            <input type="text" name="pnr_number" class="form-control" placeholder="Enter PNR number" required>
+                            <div class="invalid-feedback">Please enter a valid PNR number.</div>
+                        </div>
+
+                        <!-- Train Number -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Train Number</label>
+                            <input type="text" name="train_number" class="form-control" placeholder="e.g. 12678" required>
+                            <div class="invalid-feedback">Train number is required.</div>
+                        </div>
+
+                        <!-- Coach Number -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Coach Number</label>
+                            <input type="text" name="coach_number" class="form-control" placeholder="e.g. B2" required>
+                            <div class="invalid-feedback">Coach number is required.</div>
+                        </div>
+
+                        <!-- Seat Number -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Seat Number</label>
+                            <input type="text" name="seat_number" class="form-control" placeholder="e.g. 45" required>
+                            <div class="invalid-feedback">Seat number is required.</div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                                ✅ Confirm Order
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+            <!-- End Card -->
+
+        </div>
+    </div>
+</div>
+
+<!-- JS for Bootstrap Validation -->
+<script>
+    (function () {
+      'use strict'
+      var forms = document.querySelectorAll('.needs-validation')
+      Array.prototype.slice.call(forms).forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+          if (!form.checkValidity()) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })()
+</script>
+
+{% endblock %}

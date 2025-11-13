@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center mt-5">
+    <div class="card shadow-lg p-4 rounded-4" style="max-width: 600px; width: 100%;">
+        <h2 class="text-center fw-bold mb-4">Create Account</h2>
+        
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Role -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Select Role</label>
+                <select name="role" id="role" class="form-select" onchange="toggleFields()" required>
+                    <option value="user">User</option>
+                    <option value="delivery">Delivery</option>
+                    <option value="restaurant">Restaurant</option>
+                </select>
+            </div>
+
+            <!-- USER Fields -->
+            <div id="user_fields">
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" name="name" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Phone</label>
+                    <input type="text" name="phone" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <textarea name="address" class="form-control"></textarea>
+                </div>
+            </div>
+
+            <!-- DELIVERY Fields -->
+            <div id="delivery_fields" style="display:none;">
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="name" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Mobile</label>
+                    <input type="text" name="mobile" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Location of Work</label>
+                    <input type="text" name="location_of_work" class="form-control">
+                </div>
+            </div>
+
+            <!-- RESTAURANT Fields -->
+            <div id="restaurant_fields" style="display:none;">
+                <div class="mb-3">
+                    <label class="form-label">Restaurant Name</label>
+                    <input type="text" name="restaurant_name" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Restaurant Address</label>
+                    <textarea name="restaurant_address" class="form-control"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Restaurant Logo</label>
+                    <input type="file" name="restaurant_logo" accept="image/*" class="form-control">
+                </div>
+            </div>
+
+            <!-- Common Fields -->
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Confirm Password</label>
+                <input type="password" name="confirm_password" class="form-control" required>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+        </form>
+
+        <p class="text-center mt-3">
+            Already have an account? 
+            <a href="{% url 'login' %}" class="fw-semibold">Login</a>
+        </p>
+    </div>
+</div>
+
+<script>
+    function toggleFields() {
+        var role = document.getElementById("role").value;
+        document.getElementById("user_fields").style.display = (role === "user") ? "block" : "none";
+        document.getElementById("delivery_fields").style.display = (role === "delivery") ? "block" : "none";
+        document.getElementById("restaurant_fields").style.display = (role === "restaurant") ? "block" : "none";
+    }
+</script>
+{% endblock %}

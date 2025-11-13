@@ -1,0 +1,264 @@
+/* ---------- HERO SECTION ---------- */
+.landing-hero {
+    position: relative;
+    height: 100vh;
+    background: url("../images/train-food-bg.jpg") center/cover no-repeat;
+    color: #fff;
+}
+
+.landing-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+.landing-text {
+    position: relative;
+    z-index: 2;
+}
+
+.landing-title {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 2px;
+}
+
+.landing-subtitle {
+    font-size: 1.3rem;
+    color: #ddd;
+}
+
+.down-arrow {
+    font-size: 2.5rem;
+    color: #fff;
+    transition: transform 0.3s ease;
+}
+
+.down-arrow:hover {
+    transform: translateY(5px);
+    color: #ff512f;
+}
+
+/* ---------- FEATURES SECTION ---------- */
+.feature-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.feature-icon {
+    transition: transform 0.3s ease;
+}
+.feature-card:hover .feature-icon {
+    transform: scale(1.1);
+}
+
+/* ---------- POPULAR DISHES ---------- */
+.menu-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.menu-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+/* ---------- HOW IT WORKS ---------- */
+.step-box {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.4s;
+}
+.step-box:hover {
+    transform: translateY(-8px);
+}
+.step-number {
+    position: absolute;
+    top: -20px; left: 50%;
+    transform: translateX(-50%);
+    background: #ff512f;
+    color: #fff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    font-weight: bold;
+}
+
+/* ---------- TESTIMONIALS ---------- */
+.testimonial-box {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    font-style: italic;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+    background-color: #111;
+    color: #fff;
+}
+
+.footer h5 {
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.footer p {
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+}
+
+.footer .social-links a {
+    font-size: 1.4rem;
+    color: #fff;
+    transition: color 0.3s;
+}
+
+.footer .social-links a:hover {
+    color: #ff512f;
+}
+
+.footer hr {
+    opacity: 0.3;
+}
+
+
+/* ---------- REVEAL ANIMATION ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* ---------- ABOUT US SECTION ---------- */
+#about {
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+    color: #fff;
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    margin: 50px 0;
+}
+
+/* Decorative shapes */
+#about::before,
+#about::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    z-index: 1;
+}
+#about::before {
+    width: 300px;
+    height: 300px;
+    top: -80px;
+    right: -100px;
+}
+#about::after {
+    width: 200px;
+    height: 200px;
+    bottom: -60px;
+    left: -80px;
+}
+
+#about .container {
+    position: relative;
+    z-index: 2;
+}
+
+#about h2 {
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+
+#about p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+#about .about-img {
+    width: 80%;
+    border-radius: 9px;
+    /* box-shadow: 0 10px 25px rgba(0,0,0,0.3); */
+    transition: transform 0.4s ease;
+}
+
+#about .about-img:hover {
+    transform: scale(1.03);
+}
+
+
+/* Decorative background shapes */
+#about::before,
+#about::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    z-index: 1;
+}
+#about::before {
+    width: 300px;
+    height: 300px;
+    top: -80px;
+    right: -100px;
+}
+#about::after {
+    width: 200px;
+    height: 200px;
+    bottom: -60px;
+    left: -80px;
+}
+
+#about .container {
+    position: relative;
+    z-index: 2;
+}
+
+#about h2 {
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+
+#about p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
+    color: #f9f9f9;
+}
+
+#about .about-img {
+    width: 80%;
+    border-radius: 10px;
+    /* box-shadow: 0 10px 25px rgba(0,0,0,0.3); */
+    transition: transform 0.4s ease;
+}
+
+#about .about-img:hover {
+    transform: scale(1.03);
+}
+section {
+    background-color: rgba(255, 255, 255, 0.95); /* slightly transparent white */
+    transition: background-color 0.3s ease;
+}

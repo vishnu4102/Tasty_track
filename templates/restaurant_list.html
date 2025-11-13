@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h2 style="text-align:center; margin:40px 0; font-size:32px; font-weight:700; color:#ff5722;">🍴 Restaurants</h2>
+
+{% if restaurants %}
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:25px; padding:0 20px;">
+
+    {% for r in restaurants %}
+    <div style="border-radius:12px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.1); background:#fff; transition:transform 0.3s, box-shadow 0.3s;">
+        <a href="{% url 'restaurant_menu' r.id %}" style="text-decoration:none; color:inherit; display:block;">
+            
+            <!-- Restaurant Image -->
+            {% if r.restaurant_image %}
+                <img src="{{ r.restaurant_image.url }}" alt="{{ r.restaurant_name }}" 
+                     style="width:100%; height:200px; object-fit:cover; display:block;">
+            {% else %}
+                <div style="width:100%; height:200px; background:#eee; display:flex; align-items:center; justify-content:center; color:#888; font-size:16px;">
+                    No Image
+                </div>
+            {% endif %}
+
+            <!-- Restaurant Info -->
+            <div style="padding:20px; text-align:center;">
+                <h3 style="margin:0 0 10px; font-size:22px; font-weight:600;">{{ r.restaurant_name }}</h3>
+                {% if r.restaurant_address %}
+                    <p style="font-size:14px; color:#555; margin:0 0 15px;">{{ r.restaurant_address|truncatechars:50 }}</p>
+                {% endif %}
+                <button style="padding:10px 20px; background:#ff5722; color:#fff; border:none; border-radius:6px; cursor:pointer; font-weight:600; transition:background 0.3s;">
+                    View Menu
+                </button>
+            </div>
+
+        </a>
+    </div>
+    {% endfor %}
+
+</div>
+{% else %}
+    <p style="text-align:center; margin-top:50px; font-size:18px; color:#888;">🚫 No restaurants available at the moment.</p>
+{% endif %}
+
+{% endblock %}

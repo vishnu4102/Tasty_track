@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <ul class="nav-links">
+      <li><a href="{% url 'user_home' %}">Home</a></li>
+      <li><a href="#orders-section" class="scroll-link">My Orders</a></li>
+      <li><a href="{% url 'logout' %}">Logout</a></li>
+    </ul>
+    <div class="nav-toggle" id="mobile-menu">☰</div>
+  </div>
+</nav>
+
+<!-- Main Container -->
+<div class="user-home-container">
+  <h2 class="welcome-text">Welcome, {{ username }}</h2>
+
+  <!-- Restaurants Section -->
+  <section class="restaurant-section" id="restaurants-section">
+    <h3>Available Restaurants</h3>
+    {% if restaurants %}
+    <div class="restaurant-list">
+      {% for restaurant in restaurants %}
+      <div class="restaurant-card">
+        {% if restaurant.restaurant_logo %}
+        <img src="{{ restaurant.restaurant_logo.url }}" alt="{{ restaurant.restaurant_name }}" class="restaurant-img">
+        {% else %}
+        <img src="{% static 'images/default_restaurant.png' %}" alt="Default Restaurant" class="restaurant-img">
+        {% endif %}
+        <h4>{{ restaurant.restaurant_name|default:restaurant.username }}</h4>
+        <p>📍 {{ restaurant.restaurant_address }}</p>
+        <a href="{% url 'restaurant_menu' restaurant.id %}" class="btn-view">View Menu</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>No restaurants are available at the moment.</p>
+    {% endif %}
+  </section>
+
+  <!-- Orders Section -->
+  <section class="orders-section" id="orders-section">
+    <h3>My Orders</h3>
+    {% if orders %}
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Restaurant</th>
+            <th>Status</th>
+            <th>Created At</th>
+            <th>Items</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+          <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.restaurant.restaurant_name|default:order.restaurant.username }}</td>
+            <td class="status">{{ order.get_status_display }}</td>
+            <td>{{ order.created_at|date:"M d, Y H:i" }}</td>
+            <td>
+              <ul>
+                {% for item in order.items.all %}
+                <li>{{ item.quantity }} × {{ item.menu_item.name }}</li>
+                {% endfor %}
+              </ul>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p>You have not placed any orders yet.</p>
+    {% endif %}
+  </section>
+</div>
+
+<!-- CSS -->
+<link rel="stylesheet" href="{% static 'css/user_home.css' %}">
+
+<!-- JS -->
+<script src="{% static 'js/user_home.js' %}"></script>
+
+{% endblock %}

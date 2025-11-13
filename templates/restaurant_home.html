@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block navbar %}{% endblock %}  <!-- Hide base navbar -->
+
+{% block content %}
+<!-- Custom Restaurant Navbar -->
+<nav class="restaurant-navbar">
+    <div class="nav-logo">🍱 TastyTrack</div>
+    <ul class="nav-links">
+        <li><a href="{% url 'restaurant_home' %}" class="active">Dashboard</a></li>
+        <li><a href="{% url 'menu_list' %}">My Menu</a></li>
+        <li><a href="{% url 'add_menu_item' %}">Add Item</a></li>
+        <li><a href="{% url 'restaurant_orders' %}">Orders</a></li>
+        <li><a href="{% url 'logout' %}" class="logout-btn">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="container mt-4">
+    <!-- Welcome Section -->
+    <div class="card shadow-lg p-4 mb-4 rounded-4 welcome-card">
+        <h2 class="fw-bold text-gradient">
+            🍴 Welcome, {{ restaurant.restaurant_name|default:restaurant.username }}
+        </h2>
+        <p class="text-muted mb-0">
+            <strong>📍 Address:</strong> {{ restaurant.restaurant_address }}
+        </p>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <a href="{% url 'menu_list' %}" class="text-decoration-none">
+                <div class="card action-card text-center p-4 rounded-4">
+                    <h4>🍽 Manage Menu</h4>
+                    <p class="text-muted">Edit, update or delete your food items</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{% url 'add_menu_item' %}" class="text-decoration-none">
+                <div class="card action-card text-center p-4 rounded-4">
+                    <h4>➕ Add New Menu Item</h4>
+                    <p class="text-muted">Introduce new dishes to your menu</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{% url 'restaurant_orders' %}" class="text-decoration-none">
+                <div class="card action-card text-center p-4 rounded-4">
+                    <h4>📦 Incoming Orders</h4>
+                    <p class="text-muted">View and manage customer orders</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Recent Orders -->
+    <div class="card shadow-lg p-4 rounded-4">
+        <h3 class="fw-semibold mb-3">📊 Recent Orders</h3>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle custom-table">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                    <tbody>
+                        {% for order in restaurant.restaurant_orders.all|dictsortreversed:"created_at"|slice:":5" %}
+                        <tr>
+                        <td>#{{ order.id }}</td>
+                        <td>{{ order.user.username }}</td>
+                        <td>
+                            <span class="badge 
+                                {% if order.status == 'pending' %} bg-warning status-badge 
+                                {% elif order.status == 'preparing' %} bg-info status-badge
+                                {% elif order.status == 'ready' %} bg-primary status-badge
+                                {% elif order.status == 'out_for_delivery' %} bg-secondary status-badge
+                                {% elif order.status == 'delivered' %} bg-success status-badge
+                                {% elif order.status == 'cancelled' %} bg-danger status-badge
+                                {% endif %}">
+                                {{ order.get_status_display }}
+                            </span>
+                        </td>
+                        <td>{{ order.created_at|date:"M d, Y H:i" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                        <td colspan="4" class="text-center text-muted">No orders yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="{% static 'css/restaurant_home.css' %}">
+<script src="{% static 'js/restaurant_home.js' %}"></script>
+
+{% endblock %}

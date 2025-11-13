@@ -1,0 +1,69 @@
+/* ====== Restaurant Navbar ====== */
+.restaurant-navbar {
+  background-color: #ff5722;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+}
+
+.nav-links li a {
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: #ffd699;
+}
+
+.logout-btn {
+  background-color: #fff;
+  color: #ff5722 !important;
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background-color: #ffccbc;
+}
+
+/* ====== Cards ====== */
+.action-card {
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.action-card:hover {
+  border-color: #ff5722;
+  transform: translateY(-5px);
+}
+
+.text-gradient {
+  background: linear-gradient(45deg, #ff5722, #ff8a65);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.status-badge {
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: 12px;
+}

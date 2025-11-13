@@ -1,0 +1,157 @@
+/* =======================
+   Global Styles
+======================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Links */
+a {
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+a:hover {
+    color: #ff5722;
+}
+
+/* Buttons */
+.btn-outline-light {
+    border-radius: 30px;
+    padding: 8px 18px;
+    transition: all 0.3s ease;
+}
+.btn-outline-light:hover {
+    background-color: #ff5722;
+    border-color: #ff5722;
+    color: #fff;
+}
+
+.btn-light {
+    border-radius: 30px;
+    padding: 8px 18px;
+    transition: all 0.3s ease;
+}
+.btn-light:hover {
+    background-color: #ff784e;
+    color: #fff;
+}
+
+/* =======================
+   Navbar (Blending with Hero)
+======================= */
+.navbar {
+    background-color: rgba(0, 0, 0, 0.35); /* semi-transparent over hero */
+    backdrop-filter: blur(6px);
+    transition: background-color 0.3s ease, padding 0.3s ease;
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+    color: #fff !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #ff5722 !important;
+}
+
+.navbar.scrolled {
+    background-color: rgba(0, 0, 0, 0.85); /* darker on scroll */
+    padding: 0.6rem 1rem;
+}
+
+/* Dropdown menu styling */
+.navbar .dropdown-menu {
+    background-color: rgba(0,0,0,0.9);
+    border: none;
+}
+.navbar .dropdown-item {
+    color: #fff;
+    transition: color 0.3s;
+}
+.navbar .dropdown-item:hover {
+    color: #ff5722;
+    background-color: transparent;
+}
+
+/* =======================
+   Footer
+======================= */
+footer {
+    font-size: 0.9rem;
+}
+footer .social-links a {
+    font-size: 1.2rem;
+    color: #bbb;
+    margin: 0 8px;
+    transition: color 0.3s ease;
+}
+footer .social-links a:hover {
+    color: #ff5722;
+}
+
+/* =======================
+   Hero Section (Homepage)
+======================= */
+.landing-hero {
+    position: relative;
+    height: 85vh;
+    background: url('../images/train-food-bg.jpg') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+.landing-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+.landing-text {
+    position: relative;
+    z-index: 2;
+}
+.landing-title {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.landing-subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-top: 15px;
+}
+
+/* Scroll indicator */
+.scroll-indicator a {
+    color: #fff;
+    font-size: 2rem;
+    animation: bounce 2s infinite;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* =======================
+   Utility Classes
+======================= */
+.section-title {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    color: #222;
+}
+.shadow-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.shadow-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
